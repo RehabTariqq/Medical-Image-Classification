@@ -28,3 +28,9 @@ def test_every_page_renders():
     for page in app.sidebar.radio[0].options:
         app.sidebar.radio[0].set_value(page).run()
         assert not app.exception
+
+def test_compute_metrics_known_values():
+    from src.metrics import compute_metrics
+    m = compute_metrics(np.array([0, 0, 1, 1]), np.array([0.1, 0.6, 0.4, 0.9]))
+    assert m["accuracy"] == 0.5 and m["precision"] == 0.5 and m["recall"] == 0.5
+    assert m["auc"] == 0.75
