@@ -55,10 +55,11 @@ elif page == "Model Performance":
         st.info("No results yet. Run: python -m src.train")
     else:
         m = json.loads(path.read_text())
-        for col, (k, v) in zip(st.columns(4), m.items()):
-            col.metric(k.title(), f"{v:.1%}")
-        for name in ["confusion_matrix", "loss", "classes", "samples"]:
-            st.image(str(ROOT / "reports" / f"{name}.png"))
+        for col, (k, v) in zip(st.columns(len(m)), m.items()):
+            col.metric(k.upper() if k == "auc" else k.title(), f"{v:.1%}" if k != "auc" else f"{v:.3f}")
+        for name in ["confusion_matrix", "roc", "loss", "classes", "samples"]:
+            if (ROOT / "reports" / f"{name}.png").exists():
+                st.image(str(ROOT / "reports" / f"{name}.png"))
 else:
     st.markdown("""
 **Computer vision** lets software extract information from images.
