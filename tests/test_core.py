@@ -34,3 +34,7 @@ def test_compute_metrics_known_values():
     m = compute_metrics(np.array([0, 0, 1, 1]), np.array([0.1, 0.6, 0.4, 0.9]))
     assert m["accuracy"] == 0.5 and m["precision"] == 0.5 and m["recall"] == 0.5
     assert m["auc"] == 0.75
+
+def test_predict_proba_range():
+    from src.model import predict_proba
+    assert 0 <= predict_proba(CNN().eval(), IMG) <= 1

@@ -24,9 +24,13 @@ def load_model(path=CHECKPOINT):
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     return model.eval()
 
-def predict(model, gray):
+def predict_proba(model, gray):
+    """Probability of pneumonia."""
     x = torch.from_numpy(normalize(resize(gray)))[None, None]
     with torch.no_grad():
-        p = torch.sigmoid(model(x)).item()
+        return torch.sigmoid(model(x)).item()
+
+def predict(model, gray):
+    p = predict_proba(model, gray)
     label = int(p >= 0.5)
     return CLASSES[label], p if label else 1 - p

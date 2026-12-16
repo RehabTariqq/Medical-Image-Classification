@@ -5,7 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import streamlit as st
-from src.model import CHECKPOINT, load_model, predict
+import pandas as pd
+from src.model import CHECKPOINT, CLASSES, load_model, predict, predict_proba
 from src.preprocess import decode, resize
 
 st.set_page_config(page_title="Chest X-ray Classifier", layout="wide")
@@ -41,6 +42,8 @@ elif page == "Image Classification":
             a.image(img, caption="Uploaded image", width="stretch")
             b.metric("Predicted category", label)
             b.metric("Model confidence", f"{confidence:.1%}")
+            p = predict_proba(model, img)
+            b.bar_chart(pd.DataFrame({"probability": [1 - p, p]}, index=CLASSES))
             b.caption("Confidence is the network's score, not the probability that a patient has a disease. Non-X-ray images also get a label.")
 elif page == "Image Processing":
     img = upload()
