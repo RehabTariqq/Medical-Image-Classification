@@ -7,7 +7,7 @@ A PyTorch CNN that classifies chest X-rays as Normal or Pneumonia, with a Stream
 Show a complete, reproducible computer vision workflow: data, preprocessing, training, evaluation and a web app.
 
 ## Stack
-Python, PyTorch, OpenCV, NumPy, Pandas, Matplotlib, scikit-learn, Streamlit.
+Python, PyTorch, OpenCV, NumPy, Matplotlib, scikit-learn, Streamlit.
 
 ## Data
 PneumoniaMNIST (MedMNIST v2, Yang et al., 2023), CC BY 4.0, official splits: 4,708 train, 524 validation, 624 test. Downloaded automatically.
