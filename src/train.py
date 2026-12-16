@@ -6,7 +6,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 from medmnist import PneumoniaMNIST
-from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, confusion_matrix, precision_recall_fscore_support
+from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix, roc_curve
+from src.metrics import compute_metrics
 from torch.utils.data import DataLoader, TensorDataset
 from src.model import CHECKPOINT, CLASSES, CNN
 from src.preprocess import normalize
@@ -75,12 +76,17 @@ def main(epochs=15):
     model.load_state_dict(torch.load(CHECKPOINT, map_location=device, weights_only=True))
     _, probs = run(model, test, loss_fn, device)
     pred = (probs >= 0.5).astype(int)
-    p, r, f, _ = precision_recall_fscore_support(yte, pred, average="binary", zero_division=0)
-    metrics = {"accuracy": accuracy_score(yte, pred), "precision": p, "recall": r, "f1": f}
+    metrics = compute_metrics(yte, probs)
     (REPORTS / "metrics.json").write_text(json.dumps(metrics, indent=2))
     print(metrics)
     ConfusionMatrixDisplay(confusion_matrix(yte, pred), display_labels=CLASSES).plot(cmap="Blues")
     plt.savefig(REPORTS / "confusion_matrix.png", bbox_inches="tight")
+    fpr, tpr, _ = roc_curve(yte, probs)
+    fig, ax = plt.subplots()
+    ax.plot(fpr, tpr)
+    ax.plot([0, 1], [0, 1], "--", color="gray")
+    ax.set(xlabel="False positive rate", ylabel="True positive rate", title=f"ROC curve (AUC = {metrics['auc']:.3f})")
+    fig.savefig(REPORTS / "roc.png", bbox_inches="tight")
     fig, ax = plt.subplots()
     for name, values in history.items():
         ax.plot(range(1, epochs + 1), values, label=name)
