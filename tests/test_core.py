@@ -38,3 +38,8 @@ def test_compute_metrics_known_values():
 def test_predict_proba_range():
     from src.model import predict_proba
     assert 0 <= predict_proba(CNN().eval(), IMG) <= 1
+
+def test_blank_image_rejected():
+    blank = cv2.imencode(".png", np.full((50, 50), 128, np.uint8))[1].tobytes()
+    with pytest.raises(ValueError):
+        decode(blank)
