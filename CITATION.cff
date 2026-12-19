@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Medical Image Classification System"
+authors:
+  - family-names: "Tariq"
+    given-names: "Rehab"
+repository-code: "https://github.com/RehabTariqq/Medical-Image-Classification"
+license: MIT
