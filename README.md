@@ -12,7 +12,7 @@ Medical imaging is a common application of computer vision. This project walks t
 
 ## Objectives
 - Train a real CNN on PneumoniaMNIST, with no pretrained or hosted models and no paid APIs.
-- Use one consistent preprocessing pipeline for training and for uploaded images.
+- Use one consistent preprocessing pipeline for training and for uploaded images..
 - Report metrics measured on the held-out test set.
 - Deliver a tested, deployed web app.
 
