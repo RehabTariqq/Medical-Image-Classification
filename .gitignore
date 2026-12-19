@@ -2,3 +2,6 @@ __pycache__/
 *.npz
 data/
 .venv/
+
+*.patch
+.pytest_cache/
