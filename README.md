@@ -1,6 +1,6 @@
 # Medical Image Classification System
 
-1A convolutional neural network, built with PyTorch, that classifies chest X-ray images as **Normal** or **Pneumonia**, with an interactive Streamlit app.
+2A convolutional neural network, built with PyTorch, that classifies chest X-ray images as **Normal** or **Pneumonia**, with an interactive Streamlit app.
 
 **Live app:** https://medicalimages.streamlit.app/
 
